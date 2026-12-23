@@ -1,0 +1,7 @@
+Package: CountyAsthma
+Type: Project
+Title: County-Level PM2.5 and Adult Asthma Reanalysis
+Version: 1.0.0
+Depends: R (>= 4.4.1)
+Imports: graphics, grDevices, stats, utils
+SystemRequirements: Cairo graphics support for PNG output

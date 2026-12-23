@@ -1,34 +1,50 @@
-# County-level asthma prevalence and PM₂.₅
+# PM₂.₅ and adult asthma in U.S. counties
 
-**Yuanpei 2024 · Statistical analysis in R**
+**Yuanpei 2024 · Environmental epidemiology · R**
 
-How closely does asthma prevalence track fine particulate pollution across U.S. counties? The unadjusted regression uses **9,285 county-year observations from 2018–2020**. Each additional 1 µg/m³ of PM₂.₅ was associated with about **0.068 percentage points** higher asthma prevalence. PM₂.₅ alone explained only **1.6%** of the variation.
+Did counties with higher fine particulate pollution also have higher adult asthma prevalence? In this reanalysis, the adjusted association was positive in 2019 and 2020. The 2018 estimate was less precise than needed to distinguish it from zero.
 
-![County observations clustered around a gently rising fitted line, with substantial spread in asthma prevalence at similar PM₂.₅ levels](figures/asthma-pm25-fit.png)
+[Read the one-page report](report/county-asthma.pdf) · [Download estimates](report/estimates.csv) · [Review data sources and corrections](data/README.md)
 
-The same counties can appear in multiple years. This pooled model describes an association at the county level. It cannot establish causation or estimate an individual's risk.
+![Adjusted percentage-point differences per additional microgram per cubic meter of PM2.5, with 95% confidence intervals for each year and both 2020 subgroups](figures/adjusted-estimates.png)
 
-## Reproduce the baseline
+In 2020, an additional 1 µg/m³ of PM₂.₅ was associated with **0.026 percentage points** higher adult asthma prevalence (95% CI 0.011 to 0.042). Each county has equal weight. The results describe counties and cannot establish causation or individual risk.
 
-From the repository root, run the following with base R. The [baseline script](analysis/baseline.R) reads the saved workspace into a separate environment and prints annual counts and the regression summary. It writes no files.
+## Analysis
+
+- **Annual models** adjust for GDP, the overall social vulnerability percentile rank (PVR) and their interaction. Each year has its own linear regression.
+- **2020 subgroup models** add population and split counties by 2023 Rural-Urban Continuum Codes. Both estimates are positive. Separate fits do not test whether the slopes differ.
+- **Pooled baseline** uses 9,273 county-years with observed exposure and outcome. The unadjusted slope is +0.0677 percentage points per µg/m³ (R² = 0.0159). Counties recur across years, so the pooled fit is descriptive.
+
+The models use complete cases. Conventional confidence intervals assume independent errors and do not account for spatial correlation, multiple comparisons or uncertainty in the interpolated ranks.
+
+## Reproduce the results
+
+Run from the repository root with R 4.4.1 or a compatible R installation with Cairo PNG support. The workflow runs offline with standard R packages and checks county-year uniqueness, sample counts and intervals before generating outputs.
 
 ```sh
+Rscript --vanilla analysis/run.R
 Rscript --vanilla analysis/baseline.R
 ```
 
-The merged table contains 21,866 rows spanning 2015–2021. The fit excludes 12,581 rows missing either PM₂.₅ or asthma prevalence. The remaining rows cover 2018 (3,119), 2019 (3,098) and 2020 (3,068). The response is a proportion, so multiply the slope of 0.000676 by 100 to express it in percentage points.
+[Prepare data](analysis/01-prepare.R) → [Fit models](analysis/02-models.R) → [Draw chart and report](analysis/03-report.R)
 
-## Explore the analysis
+## How the reanalysis differs from the paper
 
-| Research step | Code and figures |
-| --- | --- |
-| Join county asthma, pollution and GDP records | [Data preparation](analysis/prepare-data.R) |
-| Inspect the exposure distribution and outliers | [PM₂.₅ histogram](figures/pm25-histogram.png) · [Scatterplot](figures/asthma-pm25-scatter.png) |
-| Explore nonlinear relationships with PM₂.₅, GDP and population | [Generalized additive model effects](figures/gam-effects.png) |
-| Compare metro and nonmetro counties, examine interactions and account for repeated observations | [Original models and plots](analysis/models-and-plots.R) |
+The original workspace lacked the PVR column. I reconstructed it from CDC/ATSDR releases and removed state GDP totals mistakenly matched to four counties. The table compares PM₂.₅ slopes in percentage points per µg/m³, using the paper's results tables where the abstract differs. Exact original model inputs remain unavailable.
 
-## Research files and limitations
+| Model | Manuscript tables | Reanalysis | Counties used |
+| --- | ---: | ---: | ---: |
+| 2018 | −0.0148 | −0.0075 | 3,043 |
+| 2019 | +0.0917 | +0.0421 | 3,022 |
+| 2020 | +0.0203 | +0.0260 | 2,995 |
+| 2020 metro | +0.0294 | +0.0295 | 1,121 |
+| 2020 nonmetro | +0.0335 | +0.0325 | 1,869 |
 
-- [Research workspace](data/research-workspace.RData) contains the merged table, intermediate objects and saved models. The [RStudio viewer snapshot](data/viewer-snapshot.RData) is retained separately for reference.
-- The original scripts contain Chinese comments, package installation commands and local file paths. They document an interactive workflow. Rebuilding from raw files requires external inputs such as GDP.csv. Some later models reference PVR and model_time_trend, which the baseline does not require.
-- [Session archive](analysis/archive/) preserves the console history and three recovered drafts. The population draft contains a full-width comma on line 11 and does not parse as saved.
+The largest discrepancy is in 2019, the year with interpolated PVR. The available files do not establish the cause of that difference.
+
+## Original research archive
+
+The [data preparation](analysis/prepare-data.R), [exploratory models](analysis/models-and-plots.R) and [session drafts](analysis/archive/) retain the original interactive code, including machine-specific paths and installation commands. The archived population draft has a syntax error on line 11. Use the workflow above for the corrected estimates.
+
+Original figures predate the corrections. Browse the [exposure histogram](figures/pm25-histogram.png), [scatterplot](figures/asthma-pm25-scatter.png), [unadjusted fit](figures/asthma-pm25-fit.png) and [generalized additive model](figures/gam-effects.png).
