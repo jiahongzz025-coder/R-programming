@@ -1,6 +1,6 @@
-# PM₂.₅ and adult asthma in U.S. counties
+# County-level analysis of PM₂.₅ exposure and adult asthma prevalence across the United States.
 
-**Yuanpei 2024 · Environmental epidemiology · R**
+**r, epidemiology, public-health, air-pollution, statistical-analysis, regression**
 
 Did counties with higher fine particulate pollution also have higher adult asthma prevalence? In this reanalysis, the adjusted association was positive in 2019 and 2020. The 2018 estimate was less precise than needed to distinguish it from zero.
 
