@@ -1,0 +1,18 @@
+# RStudio and local sessions
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+.Renviron
+
+# Local package libraries and notebook caches
+renv/library/
+renv/staging/
+*_cache/
+*.nb.html
+.Rapp.history
+
+# Desktop metadata
+.DS_Store
+Thumbs.db
