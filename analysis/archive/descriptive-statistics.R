@@ -1,9 +1,9 @@
 library(tidyverse)
 
-# 读取数据
+# Use the merged county records.
 data <- merged_data
 
-# 计算描述性统计
+# Calculate descriptive statistics.
 summary_stats <- merged_data %>%
   summarise(
     mean_PM2.5 = mean(PM2.5, na.rm = TRUE),
@@ -24,15 +24,15 @@ summary_stats <- merged_data %>%
   )
 
 
-# 查看描述性统计结果
+# Inspect the summary statistics.
 print(summary_stats)
 
-# 绘制直方图
+# Plot the distribution as a histogram.
 ggplot(data, aes(x = PM2.5)) +
   geom_histogram(binwidth = 1, fill = "blue", color = "white") +
   labs(title = "Histogram of PM2.5 Concentration", x = "PM2.5", y = "Frequency")
 
-# 绘制散点图
+# Draw a scatterplot.
 ggplot(data, aes(x = PM2.5, y = asthma_prevalence)) +
   geom_point() +
   labs(title = "Scatter Plot of PM2.5 vs Asthma Prevalence", x = "PM2.5", y = "Asthma Prevalence")

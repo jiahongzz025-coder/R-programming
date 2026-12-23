@@ -45,6 +45,6 @@ The largest discrepancy is in 2019, the year with interpolated PVR. The availabl
 
 ## Original research archive
 
-The historical [data preparation](analysis/prepare-data.R) and [exploratory models](analysis/models-and-plots.R) have English comments. The [archive](analysis/archive/) preserves both original scripts and the session drafts. These scripts include machine-specific paths and installation commands. The archived population draft has a syntax error on line 11. Use the workflow above for the corrected estimates.
+The historical [data preparation](analysis/prepare-data.R) and [exploratory models](analysis/models-and-plots.R) have English comments. The [archive](analysis/archive/) includes English comments in the scripts, session drafts and console history. The [original Chinese comments](https://github.com/jiahongzz025-coder/R-programming/tree/a775ba49f99cac17febb169cc49a9bba9b178e9f/analysis/archive) remain available in Git history. These scripts include machine-specific paths and installation commands. The archived population draft has a syntax error on line 11. Use the workflow above for the corrected estimates.
 
 Original figures predate the corrections. Browse the [exposure histogram](figures/pm25-histogram.png), [scatterplot](figures/asthma-pm25-scatter.png), [unadjusted fit](figures/asthma-pm25-fit.png) and [generalized additive model](figures/gam-effects.png).

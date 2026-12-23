@@ -4,7 +4,16 @@ The starting point is the saved [research workspace](research-workspace.RData), 
 
 ## Sources
 
-The manuscript credits CDC for adult asthma prevalence (stored as a proportion) and the highest annual average PM₂.₅ concentration (µg/m³), the Bureau of Economic Analysis for GDP, the Census Bureau for population and USDA for rurality. The reanalysis uses the saved values and does not verify the vintage or units of each original export. Population comes from population.y. Rural-Urban Continuum Codes 1–3 define metro counties and 4–9 define nonmetro counties.
+The manuscript identifies the agencies below. These links describe their data products. Only the two CDC/ATSDR vulnerability downloads below are confirmed source files for the reconstruction. The other variables come from the saved workspace, whose original release versions were not recorded here.
+
+| Measure | Source and use |
+| --- | --- |
+| Adult asthma prevalence | [CDC asthma tracking](https://www.cdc.gov/environmental-health-tracking/php/data-research/asthma.html) · Stored as a proportion |
+| Highest annual average PM₂.₅ | [CDC outdoor air quality tracking](https://www.cdc.gov/environmental-health-tracking/php/data-research/air-quality-outdoor.html) · Measured in µg/m³ |
+| County GDP | [Bureau of Economic Analysis](https://www.bea.gov/data/gdp/gdp-by-county) · Saved GDP values with the corrections below |
+| Population | [Census Bureau county estimates](https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html) · Uses `population.y` in the 2020 subgroup fits |
+| Rurality | [USDA Rural-Urban Continuum Codes](https://ers.usda.gov/data-products/rural-urban-continuum-codes) · 2023 codes 1–3 for metro and 4–9 for nonmetro |
+| Social vulnerability | [CDC/ATSDR national county ranks](#reconstructing-social-vulnerability) · 2018 and 2020 releases with an interpolated 2019 value |
 
 ## GDP audit
 

@@ -1,36 +1,36 @@
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
 library(stringr)
 
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 POP2csv.csv
+# Use data.csv and POP2csv.csv as inputs.
 data <- merged_data
-population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # 跳过前4行
+population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # Skip the first four rows.
 
-# 选择需要的列
+# Select the columns needed for the join.
 population <- population %>%
   select(FIPStxt, POP_ESTIMATE_2020, POP_ESTIMATE_2021，Rural_Urban_Continuum_Code_2023，Economic_typology_2015)
 
-# 根据实际列名重命名 population 中的列以便于合并
+# Rename population columns for the join.
 pop2 <- population %>%
   rename(CountyFIPS = FIPStxt) %>%
-  mutate(CountyFIPS = str_pad(CountyFIPS, width = 5, side = "left", pad = "0"))  # 将 CountyFIPS 转换为五位数的字符类型
+  mutate(CountyFIPS = str_pad(CountyFIPS, width = 5, side = "left", pad = "0"))  # Format CountyFIPS as a five-character string.
 
-# 将 pop2 中的数据转换为长格式，以便于合并
+# Reshape pop2 to one row per county and year.
 pop2_long <- pop2 %>%
   pivot_longer(cols = starts_with("POP_ESTIMATE"),
                names_to = "Year",
                names_prefix = "POP_ESTIMATE_",
                values_to = "population")
 
-# 将 Year 列转换为数值类型
+# Convert Year to numeric values.
 pop2_long <- pop2_long %>%
   mutate(Year = as.numeric(Year))
 
-# 使用 left_join 将 pop2_long 合并到 data 中
+# Left-join pop2_long to data.
 merged_data <- data %>%
   left_join(pop2_long, by = c("CountyFIPS", "Year"))
 
-# 查看合并后的数据
+# Inspect the joined data.
 print(merged_data)
 
 
@@ -39,52 +39,52 @@ print(merged_data)
 
 library(dplyr)
 
-# 假设 merged_data 是你要合并的另一个数据框
+# Use merged_data as the other input to the join.
 merged_data <- merged_data %>%
   left_join(population %>% select(FIPStxt, Rural_Urban_Continuum_Code_2023, Economic_typology_2015),
             by = c("CountyFIPS" = "FIPStxt"))
 
 
-# 假设你的数据框为 merged_data 和新数据框为 new_data
+# Join merged_data with new_data.
 
-# 确保 CountyFIPS 列是字符型
+# Store CountyFIPS as text.
 new_data$CountyFIPS <- as.character(new_data$CountyFIPS)
 
-# 填充前导零，使 CountyFIPS 列为五位数
+# Pad county codes with leading zeros to five digits.
 new_data$CountyFIPS <- sprintf("%05s", new_data$CountyFIPS)
 
-# 合并数据框，使用 CountyFIPS 和 Year 作为关键字
+# Join by CountyFIPS and Year.
 merged_data <- merge(merged_data, new_data[, c("CountyFIPS", "Year", "Value")], 
                      by = c("CountyFIPS", "Year"), 
                      all.x = TRUE)
 
-# 重命名 Value 列为 PVR
+# Rename Value to PVR.
 colnames(merged_data)[which(names(merged_data) == "Value")] <- "PVR"
 
-# 计算2019年的 PVR 值
+# Estimate PVR for 2019.
 data_2018 <- merged_data[merged_data$Year == 2018, ]
 data_2020 <- merged_data[merged_data$Year == 2020, ]
 
-# 合并2018年和2020年的数据，按 CountyFIPS 匹配
+# Match 2018 and 2020 records by CountyFIPS.
 combined_data <- merge(data_2018[, c("CountyFIPS", "PVR")], 
                        data_2020[, c("CountyFIPS", "PVR")], 
                        by = "CountyFIPS", 
                        suffixes = c("_2018", "_2020"))
 
-# 确保 PVR 列是数值型
+# Convert PVR to numeric values.
 combined_data$PVR_2018 <- as.numeric(as.character(combined_data$PVR_2018))
 combined_data$PVR_2020 <- as.numeric(as.character(combined_data$PVR_2020))
 
-# 计算2019年的 PVR 值
+# Estimate PVR for 2019.
 combined_data$PVR_2019 <- rowMeans(combined_data[, c("PVR_2018", "PVR_2020")], na.rm = TRUE)
 
-# 创建一个新的数据框来存储2019年的数据
+# Create the 2019 records.
 data_2019 <- data.frame(CountyFIPS = combined_data$CountyFIPS, 
                         Year = 2019, 
                         PVR = combined_data$PVR_2019)
 
-# 将2019年的数据合并回原始数据框
+# Combine the 2019 records with the original data.
 merged_data <- rbind(merged_data, data_2019)
 
-# 查看合并后的数据框
+# Inspect the combined data.
 head(merged_data)

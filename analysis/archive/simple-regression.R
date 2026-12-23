@@ -1,4 +1,4 @@
-# 安装和加载必要的包
+# Install and load the required packages.
 install.packages("tidyverse")
 library(tidyverse)
 
@@ -6,13 +6,13 @@ library(tidyverse)
 data <- another_long_csv_data
 
 
-# 进行线性回归分析
+# Fit a linear regression.
 model <- lm(asthma_prevalence ~ PM2.5, data =data)
 
-# 查看回归结果
+# Inspect the regression results.
 summary(model)
 
-# 可视化结果
+# Plot the fitted relationship.
 library(ggplot2)
 ggplot(data, aes(x = PM2.5, y = asthma_prevalence)) +
   geom_point() +
