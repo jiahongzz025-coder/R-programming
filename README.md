@@ -4,7 +4,7 @@
 
 Did counties with higher fine particulate pollution also have higher adult asthma prevalence? In this reanalysis, the adjusted association was positive in 2019 and 2020. The 2018 estimate was less precise than needed to distinguish it from zero.
 
-[Read the one-page report](report/county-asthma.pdf) · [Download estimates](report/estimates.csv) · [Review data sources and corrections](data/README.md)
+[Original research paper (Word)](report/pm25-and-adult-asthma-prevalence.docx) · [Reanalysis summary (PDF)](report/county-asthma.pdf) · [Download estimates](report/estimates.csv) · [Review data sources and corrections](data/README.md)
 
 ![Adjusted percentage-point differences per additional microgram per cubic meter of PM2.5, with 95% confidence intervals for each year and both 2020 subgroups](figures/adjusted-estimates.png)
 
