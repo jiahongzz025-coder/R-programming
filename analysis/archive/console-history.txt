@@ -1,141 +1,141 @@
 model <- lm(asthma_prevalence ~ poly(PM2.5, 2) + poly(GDP, 2), data = merged_data)
 write.csv(merged_data, file = Users/zhengjiahong/desktop/ , row.names = FALSE)
-# 获取桌面路径
+# Locate the desktop folder.
 desktop_path <- file.path(Sys.getenv("USERPROFILE"), "Desktop")
-# 构建完整的文件路径
+# Build the full file path.
 file_path <- file.path(desktop_path, "merged_data.csv")
-# 将数据框保存为CSV文件
+# Save the data frame as a CSV.
 write.csv(merged_data, file = file_path, row.names = FALSE)
 file_path <- "C:/Users/zhengjiahong/Desktop/merged_data.csv"
-# 将数据框保存为CSV文件
+# Save the data frame as a CSV.
 write.csv(merged_data, file = file_path, row.names = FALSE)
 file_path <- "C:/Users/zhengjiahong/Desktop/merged_data.csv"
-# 将数据框保存为CSV文件
+# Save the data frame as a CSV.
 write.csv(merged_data, file = file_path, row.names = FALSE)
-# 获取桌面路径
+# Locate the desktop folder.
 desktop_path <- file.path(Sys.getenv("USERPROFILE"), "Desktop")
-# 构建完整的文件路径
+# Build the full file path.
 file_path <- file.path(desktop_path, "merged_data.csv")
-# 将数据框保存为CSV文件
+# Save the data frame as a CSV.
 write.csv(merged_data, file = file_path, row.names = FALSE)
 desktop_path <- file.path(Sys.getenv("USERPROFILE"), "Desktop")
 print(desktop_path)
 desktop_path <- "/Users/zhengjiahong/Desktop/merged_data.csv"
-# 将 merged_data 保存到桌面
+# Save merged_data to the desktop.
 write.csv(merged_data, file = desktop_path, row.names = FALSE)
-# 多项式回归
+# Polynomial regression
 model <- lm(asthma_prevalence ~ poly(PM2.5, 2) + poly(GDP, 2), data = merged_data)
-# 多项式回归
+# Polynomial regression
 model <- lm(asthma_prevalence ~ poly(PM2.5, 2) + poly(GDP, 2), data = merged_data)
 install.packages("mgcv")
 library(mgcv)
 model <- gam(asthma_prevalence ~ s(PM2.5) + s(GDP), data = merged_data)
 summary(model)
 install.packages("mgcv")
-# 多项式回归
+# Polynomial regression
 model <- lm(asthma_prevalence ~ poly(PM2.5, 2) + poly(GDP, 2), data = merged_data)
 write.csv(merged_data, file = file_path, row.names = FALSE)
 summary(model)
-# 使用scatterplot3d包绘制三维散点图和拟合平面
+# Use scatterplot3d to display the observations and fitted plane.
 install.packages("scatterplot3d")
 library(scatterplot3d)
-# 创建三维散点图
+# Create a 3D scatterplot.
 s3d <- scatterplot3d(data$PM2.5, data$GDP, data$asthma_prevalence, pch = 16, color = "blue",
 xlab = "PM2.5", ylab = "GDP", zlab = "asthma_prevalence",
 main = "3D Scatter Plot with Regression Plane")
-# 添加拟合平面
+# Add the fitted plane.
 s3d$plane3d(model)
 install.packages("scatterplot3d")
 library(scatterplot3d)
-# 创建三维散点图
+# Create a 3D scatterplot.
 s3d <- scatterplot3d(data$PM2.5, data$GDP, data$asthma_prevalence, pch = 16, color = "blue",
 xlab = "PM2.5", ylab = "GDP", zlab = "asthma_prevalence",
 main = "3D Scatter Plot with Regression Plane")
-# 添加拟合平面
+# Add the fitted plane.
 s3d$plane3d(model)
 library(ggplot2)
 data <- merged_data
-# 拟合多元线性回归模型
+# Estimate the adjusted association with PM2.5.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
-# 绘制数据点和拟合平面（在三维空间中）
-# 注意：ggplot2不直接支持三维绘图，可以使用其他包如scatterplot3d或plotly
-# 使用scatterplot3d包绘制三维散点图和拟合平面
+# Plot the observations and fitted plane in three dimensions.
+# For 3D plots, use scatterplot3d or plotly.
+# Use scatterplot3d to display the observations and fitted plane.
 install.packages("scatterplot3d")
 library(scatterplot3d)
-# 创建三维散点图
+# Create a 3D scatterplot.
 s3d <- scatterplot3d(data$PM2.5, data$GDP, data$asthma_prevalence, pch = 16, color = "blue",
 xlab = "PM2.5", ylab = "GDP", zlab = "asthma_prevalence",
 main = "3D Scatter Plot with Regression Plane")
-# 添加拟合平面
+# Add the fitted plane.
 s3d$plane3d(model)
 install.packages("scatterplot3d")
 summary(model)
 library(ggplot2)
 data <- merged_data
-# 拟合多元线性回归模型
+# Estimate the adjusted association with PM2.5.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 population.csv
+# Use data.csv and population.csv as inputs.
 data <- merged_data
 population <- read.csv("Users/zhengjiahong/Desktop/population.csv")
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 population.csv
+# Use data.csv and population.csv as inputs.
 data <- merged_data
 population <- read.csv("Users/zhengjiahong/Desktop/population.csv/")
 file.exists("Users/zhengjiahong/Desktop/population.csv")
 file.exists(Users/zhengjiahong/Desktop/population.csv/)
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 population.csv
+# Use data.csv and population.csv as inputs.
 data <- merged_data
 population <- read.csv("/Users/zhengjiahong/Desktop/population.csv")
-# 去掉county名称中的"county"后缀
+# Remove the County suffix from county names.
 population$CTYNAME <- gsub(" county", "", population$CTYNAME)
-# 将population的Year列转换为具体的年份
+# Convert population year codes to calendar years.
 population <- population %>%
 mutate(Year = 2019 + Year)
 View(population)
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 population.csv
+# Use data.csv and population.csv as inputs.
 data <- merged_data
 population <- read.csv("/Users/zhengjiahong/Desktop/population.csv")
-# 去掉county名称中的"county"后缀
+# Remove the County suffix from county names.
 population$CTYNAME <- gsub(" county", "", population$CTYNAME)
-# 将population的Year列转换为具体的年份
+# Convert population year codes to calendar years.
 population <- population %>%
 mutate(Year = 2019 + YEAR)
-# 只保留2020和2021年的数据
+# Keep only 2020 and 2021.
 population <- population %>%
 filter(Year %in% c(2020, 2021))
-# 确保STATEFIPS和state列的值可以正确匹配
+# Check that STATEFIPS and state use matching values.
 population <- population %>%
 mutate(State = sprintf("%02d", as.integer(state)))
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 population.csv
+# Use data.csv and population.csv as inputs.
 data <- merged_data
 population <- read.csv("/Users/zhengjiahong/Desktop/population.csv")
-# 去掉county名称中的"county"后缀
+# Remove the County suffix from county names.
 population$CTYNAME <- gsub(" county", "", population$CTYNAME)
-# 将population的Year列转换为具体的年份
+# Convert population year codes to calendar years.
 population <- population %>%
 mutate(Year = 2019 + YEAR)
-# 只保留2020和2021年的数据
+# Keep only 2020 and 2021.
 population <- population %>%
 filter(Year %in% c(2020, 2021))
-# 确保STATEFIPS和state列的值可以正确匹配
+# Check that STATEFIPS and state use matching values.
 population <- population %>%
 mutate(state = sprintf("%02d", as.integer(STATE)))
-# 根据county名称、state和年份进行合并，只保留data中的列
+# Join by county name, state and year.
 merged_data <- data %>%
 left_join(population %>% select(CTYNAME, Year, state, POPESTIMATE), by = c("County" = "CTYNAME", "Year" = "Year", "STATEFIPS" = "state"))
-# 根据county名称、state和年份进行合并，只保留data中的列
+# Join by county name, state and year.
 merged_data <- data %>%
 left_join(population %>% select(CTYNAME, Year, state, POPESTIMATE), by = c("County" = "CTYNAME", "Year" = "Year", "StateFIPS" = "state"))
 View(population)
@@ -146,14 +146,14 @@ mutate(Year = ifelse(YEAR == 1, 2020, 2021))
 population <- population %>%
 mutate(Year = ifelse(YEAR == 1, 2020, 2021))
 View(population)
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 population.csv
+# Use data.csv and population.csv as inputs.
 data <- merged_data
 population <- read.csv("/Users/zhengjiahong/Desktop/POP2.csv")
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 population.csv
+# Use data.csv and population.csv as inputs.
 data <- merged_data
 population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv")
 pop2 <- population %>%
@@ -162,100 +162,100 @@ POP_ESTIMATE_2020 = POP_ESTIMATE_2020,
 POP_ESTIMATE_2021 = POP_ESTIMATE_2021)
 View(wide_csv_data)
 View(population)
-# 查看合并后的数据
+# Inspect the joined data.
 print(merged_data)
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 POP2csv.csv
+# Use data.csv and POP2csv.csv as inputs.
 data <- merged_data
-population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 3)  # 跳过前3行
-# 选择需要的列
+population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 3)  # Skip the first three rows.
+# Select the columns needed for the join.
 population <- population %>%
 select(FIPStxt, POP_ESTIMATE_2020, POP_ESTIMATE_2021)
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 POP2csv.csv
+# Use data.csv and POP2csv.csv as inputs.
 data <- merged_data
-population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # 跳过前3行
-# 选择需要的列
+population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # Skip the first three rows.
+# Select the columns needed for the join.
 population <- population %>%
 select(FIPStxt, POP_ESTIMATE_2020, POP_ESTIMATE_2021)
-# 根据实际列名重命名 population 中的列以便于合并
+# Rename population columns for the join.
 pop2 <- population %>%
-rename(CountyFIPS = FIPStxt,  # 请根据实际列名替换 FIPStxt
+rename(CountyFIPS = FIPStxt,  # Use the source column name in place of FIPStxt if needed.
 POP_ESTIMATE_2020 = POP_ESTIMATE_2020,
 POP_ESTIMATE_2021 = POP_ESTIMATE_2021)
-# 将 pop2 中的数据转换为长格式，以便于合并
+# Reshape pop2 to one row per county and year.
 pop2_long <- pop2 %>%
 pivot_longer(cols = starts_with("POP_ESTIMATE"),
 names_to = "Year",
 names_prefix = "POP_ESTIMATE_",
 values_to = "population")
-# 将 Year 列转换为数值类型
+# Convert Year to numeric values.
 pop2_long <- pop2_long %>%
 mutate(Year = as.numeric(Year))
-# 使用 left_join 将 pop2_long 合并到 data 中
+# Left-join pop2_long to data.
 merged_data <- data %>%
 left_join(pop2_long, by = c("CountyFIPS", "Year"))
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 POP2csv.csv
+# Use data.csv and POP2csv.csv as inputs.
 data <- merged_data
-population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # 跳过前3行
-# 选择需要的列
+population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # Skip the first three rows.
+# Select the columns needed for the join.
 population <- population %>%
 select(FIPStxt, POP_ESTIMATE_2020, POP_ESTIMATE_2021)
-# 根据实际列名重命名 population 中的列以便于合并
+# Rename population columns for the join.
 pop2 <- population %>%
 rename(CountyFIPS = FIPStxt) %>%
-mutate(CountyFIPS = as.character(CountyFIPS))  # 将 CountyFIPS 转换为字符类型
-# 将 pop2 中的数据转换为长格式，以便于合并
+mutate(CountyFIPS = as.character(CountyFIPS))  # Store CountyFIPS as text.
+# Reshape pop2 to one row per county and year.
 pop2_long <- pop2 %>%
 pivot_longer(cols = starts_with("POP_ESTIMATE"),
 names_to = "Year",
 names_prefix = "POP_ESTIMATE_",
 values_to = "population")
-# 将 Year 列转换为数值类型
+# Convert Year to numeric values.
 pop2_long <- pop2_long %>%
 mutate(Year = as.numeric(Year))
-# 使用 left_join 将 pop2_long 合并到 data 中
+# Left-join pop2_long to data.
 merged_data <- data %>%
 left_join(pop2_long, by = c("CountyFIPS", "Year"))
-# 查看合并后的数据
+# Inspect the joined data.
 print(merged_data)
 View(pop2_long)
-# 导入必要的库
+# Load the required packages.
 library(dplyr)
 library(stringr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 POP2csv.csv
+# Use data.csv and POP2csv.csv as inputs.
 data <- merged_data
-population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # 跳过前4行
-# 选择需要的列
+population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # Skip the first four rows.
+# Select the columns needed for the join.
 population <- population %>%
 select(FIPStxt, POP_ESTIMATE_2020, POP_ESTIMATE_2021)
-# 根据实际列名重命名 population 中的列以便于合并
+# Rename population columns for the join.
 pop2 <- population %>%
 rename(CountyFIPS = FIPStxt) %>%
-mutate(CountyFIPS = str_pad(CountyFIPS, width = 5, side = "left", pad = "0"))  # 将 CountyFIPS 转换为五位数的字符类型
-# 将 pop2 中的数据转换为长格式，以便于合并
+mutate(CountyFIPS = str_pad(CountyFIPS, width = 5, side = "left", pad = "0"))  # Format CountyFIPS as a five-character string.
+# Reshape pop2 to one row per county and year.
 pop2_long <- pop2 %>%
 pivot_longer(cols = starts_with("POP_ESTIMATE"),
 names_to = "Year",
 names_prefix = "POP_ESTIMATE_",
 values_to = "population")
-# 将 Year 列转换为数值类型
+# Convert Year to numeric values.
 pop2_long <- pop2_long %>%
 mutate(Year = as.numeric(Year))
-# 使用 left_join 将 pop2_long 合并到 data 中
+# Left-join pop2_long to data.
 merged_data <- data %>%
 left_join(pop2_long, by = c("CountyFIPS", "Year"))
-# 查看合并后的数据
+# Inspect the joined data.
 library(dplyr)
 library(stringr)
-# 假设你的第一个CSV文件名为 data.csv，第二个CSV文件名为 POP2csv.csv
+# Use data.csv and POP2csv.csv as inputs.
 data <- merged_data
-population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # 跳过前4行
-# 选择需要的列
+population <- read.csv("/Users/zhengjiahong/Desktop/POP2csv.csv", skip = 4)  # Skip the first four rows.
+# Select the columns needed for the join.
 population <- population %>%
 select(FIPStxt, POP_ESTIMATE_2020, POP_ESTIMATE_2021，Rural_Urban_Continuum_Code_2023，Economic_typology_2015)
 library(dplyr)
@@ -263,249 +263,249 @@ library(stringr)
 population <- population %>%
 mutate(FIPStxt = str_pad(FIPStxt, width = 5, side = "left", pad = "0"))
 library(dplyr)
-# 假设 merged_data 是你要合并的另一个数据框
+# Use merged_data as the other input to the join.
 merged_data <- merged_data %>%
 left_join(population %>% select(FIPStxt, Rural_Urban_Continuum_Code_2023, Economic_typology_2015),
 by = c("CountyFIPS" = "FIPStxt"))
 install.packages("ggplot2")
 library(ggplot2)
 data <- merged_data
-# 拟合多元线性回归模型
+# Estimate the unadjusted association with PM2.5.
 model <- lm(asthma_prevalence ~ PM2.5, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
 install.packages("ggplot2")
 install.packages("ggplot2")
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 拟合多元线性回归模型，加入混杂变量 GDP 和 population
+# Adjust the regression for GDP and population.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + population, data = data)
 install.packages("ggplot2")
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 拟合多元线性回归模型，加入混杂变量 GDP 和 population
+# Adjust the regression for GDP and population.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + population, data = data)
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 拟合多元线性回归模型，加入混杂变量 GDP 和 population
+# Adjust the regression for GDP and population.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + populatio.y, data = data)
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 拟合多元线性回归模型，加入混杂变量 GDP 和 population
+# Adjust the regression for GDP and population.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + population.y, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
 class(data$population)
 > class(data$population.y)
 > class(data$population)
 class(data$population.y)
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
 data$population <- as.numeric(as.character(data$population))
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 假设 data$population 是以字符串形式存储的数值
+# Population values are stored as text.
 data$population <- as.numeric(gsub(",", "", data$population))
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 假设 data$population 是以字符串形式存储的数值
+# Population values are stored as text.
 data$population <- as.numeric(gsub(",", "", data$population.y))
-# 拟合多元线性回归模型，加入混杂变量 GDP 和 population
+# Adjust the regression for GDP and population.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + population.y, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
 data$population <- as.numeric(as.character(data$population.y))
-# 假设 data$population 是以字符串形式存储的数值
+# Population values are stored as text.
 data$population <- as.numeric(gsub(",", "", data$population))
-# 拟合多元线性回归模型，加入混杂变量 GDP 和 population
+# Adjust the regression for GDP and population.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + population.y, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 检查 population.y 的数据类型
+# Check the storage type of population.y.
 class(data$population.y)
-# 移除逗号并转换为数值类型
+# Strip commas before converting population to numbers.
 data$population.y <- as.numeric(gsub(",", "", data$population.y))
-# 拟合多元线性回归模型，加入混杂变量 GDP 和 population.y
+# Adjust the regression for GDP and population.y.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + population.y, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
 model <- lm(asthma_prevalence ~ PM2.5 + GDP  data = data)
 model <- lm(asthma_prevalence ~ PM2.5 + GDP ，data = data)
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 检查 population.y 的数据类型
+# Check the storage type of population.y.
 class(data$population.y)
-# 移除逗号并转换为数值类型
+# Strip commas before converting population to numbers.
 data$population.y <- as.numeric(gsub(",", "", data$population.y))
-# 拟合多元线性回归模型，加入混杂变量 GDP 和 population.y
+# Adjust the regression for GDP and population.y.
 model <- lm(asthma_prevalence ~ PM2.5 + GDP ，data = data)
 model <- lm(asthma_prevalence ~ PM2.5 + GDP , data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 检查 population.y 的数据类型
+# Check the storage type of population.y.
 class(data$population.y)
-# 移除逗号并转换为数值类型
+# Strip commas before converting population to numbers.
 data$population.y <- as.numeric(gsub(",", "", data$population.y))
-# 引入交互项的模型
+# Allow the GDP slope to vary with population.
 model_interaction <- lm(asthma_prevalence ~ PM2.5 + GDP * population.y, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model_interaction)
-# 检查多重共线性
+# Check predictors for multicollinearity.
 install.packages("car")
 library(car)
 vif(model_interaction)
 install.packages("mgcv")
 library(mgcv)
-# 假设你的数据框名为data，包含变量AsthmaRate, PM2.5, GDP, Population, RuralUrbanCode
-# 请确保数据已经加载并正确命名
-# 拟合GAM模型，包含控制变量
+# Use PM2.5, GDP and population as smooth predictors.
+# Codes 1-3 identify metro counties and 4-9 identify nonmetro counties.
+# Fit the adjusted model.
 gam_model <- gam(AsthmaRate ~ s(PM2.5) + s(GDP) + s(Population) + s(RuralUrbanCode), data = data)
 library(mgcv)
-# 假设你的数据框名为data，包含变量AsthmaRate, PM2.5, GDP, Population, RuralUrbanCode
-# 请确保数据已经加载并正确命名
-# 拟合GAM模型，包含控制变量
+# Use PM2.5, GDP and population as smooth predictors.
+# Codes 1-3 identify metro counties and 4-9 identify nonmetro counties.
+# Fit the adjusted model.
 gam_model <- gam(AsthmaRate ~ s(PM2.5) + s(GDP) + s(Population) + s(RuralUrbanCode), data = data)
 library(mgcv)
-# 假设你的数据框名为data，包含变量AsthmaRate, PM2.5, GDP, Population, RuralUrbanCode
-# 请确保数据已经加载并正确命名
-# 拟合GAM模型，包含控制变量
+# Use PM2.5, GDP and population as smooth predictors.
+# Codes 1-3 identify metro counties and 4-9 identify nonmetro counties.
+# Fit the adjusted model.
 gam_model <- gam(asthma_prevalence ~ s(PM2.5) + s(GDP) + s(population.y), data = data)
-# 绘制GAM模型
+# Plot the estimated smooth terms.
 plot(gam_model, pages = 1, scheme = 1, shade = TRUE, scale = 0)
 source("~/Desktop/R./project 1/画图.R")
 lm_model_full <- lm(asthma_prevalence ~ PM2.5 + GDP + PVR + population+GDP:PVR , data = merged_data)
 library(dplyr)
 library(ggplot2)
 library(car)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 移除逗号并转换为数值类型
+# Strip commas before converting population to numbers.
 data$population.y <- as.numeric(gsub(",", "", data$population.y))
-# 按年份过滤数据
+# Split the data by year.
 data_2018 <- data %>% filter(Year == 2018)
 data_2019 <- data %>% filter(Year == 2019)
 data_2020 <- data %>% filter(Year == 2020)
-# 定义一个函数来拟合模型并输出摘要和 VIF
+# Report coefficients and variance inflation factors for each year.
 fit_model <- function(data_year) {
-model <- lm(asthma_prevalence ~ PM2.5 + GDP + PVR, data = data_year)  # 加入 PVR 变量
+model <- lm(asthma_prevalence ~ PM2.5 + GDP + PVR, data = data_year)  # Adjust for social vulnerability rank.
 print(summary(model))
 print(vif(model))
 }
-# 分别对2018、2019、2020年的数据拟合模型
+# Fit separate models for 2018, 2019 and 2020.
 cat("Model for 2018:\n")
 fit_model(data_2018)
 library(ggplot2)
 data <- merged_data
-# 拟合多元线性回归模型
+# Estimate the unadjusted association with PM2.5.
 model <- lm(asthma_prevalence ~ PM2.5, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model)
 library(dplyr)
 library(ggplot2)
 library(car)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 移除逗号并转换为数值类型
+# Strip commas before converting population to numbers.
 data$population.y <- as.numeric(gsub(",", "", data$population.y))
-# 按年份过滤数据
+# Split the data by year.
 data_2018 <- data %>% filter(Year == 2018)
 data_2019 <- data %>% filter(Year == 2019)
 data_2020 <- data %>% filter(Year == 2020)
-# 定义一个函数来拟合模型并输出摘要和 VIF
+# Report coefficients and variance inflation factors for each year.
 fit_model <- function(data_year) {
-model <- lm(asthma_prevalence ~ PM2.5 + GDP + PVR, data = data_year)  # 加入 PVR 变量
+model <- lm(asthma_prevalence ~ PM2.5 + GDP + PVR, data = data_year)  # Adjust for social vulnerability rank.
 print(summary(model))
 print(vif(model))
 }
-# 分别对2018、2019、2020年的数据拟合模型
+# Fit separate models for 2018, 2019 and 2020.
 cat("Model for 2018:\n")
 fit_model(data_2018)
 library(dplyr)
 library(ggplot2)
 library(car)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 按年份过滤数据
+# Split the data by year.
 data_2018 <- data %>% filter(Year == 2018)
 data_2019 <- data %>% filter(Year == 2019)
 data_2020 <- data %>% filter(Year == 2020)
-# 定义一个函数来拟合模型并输出摘要和 VIF
+# Report coefficients and variance inflation factors for each year.
 fit_model <- function(data_year) {
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + PVR + GDP:PVR, data = data_year)
 print(summary(model))
 print(vif(model))
 }
-# 分别对2018、2019、2020年的数据拟合模型
+# Fit separate models for 2018, 2019 and 2020.
 cat("Model for 2018:\n")
 fit_model(data_2018)
 View(merged_data)
-# 确保population是数值类型
+# Convert population to numeric values.
 merged_data$population <- as.numeric(gsub(",", "", merged_data$population))
 library(dplyr)
 library(ggplot2)
 library(car)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 按年份过滤数据
+# Split the data by year.
 data_2018 <- data %>% filter(Year == 2018)
 data_2019 <- data %>% filter(Year == 2019)
 data_2020 <- data %>% filter(Year == 2020)
-# 定义一个函数来拟合模型并输出摘要和 VIF
+# Report coefficients and variance inflation factors for each year.
 fit_model <- function(data_year) {
 model <- lm(asthma_prevalence ~ PM2.5 + GDP + PVR + GDP:PVR, data = data_year)
 print(summary(model))
 print(vif(model))
 }
-# 分别对2018、2019、2020年的数据拟合模型
+# Fit separate models for 2018, 2019 and 2020.
 cat("Model for 2018:\n")
 fit_model(data_2018)
 library(ggplot2)
-# 绘制散点图并添加直线
+# Plot county observations and the unadjusted linear fit.
 ggplot(merged_data, aes(x = PM2.5, y = asthma_prevalence)) +
-geom_point() +  # 添加散点
-geom_smooth(method = "lm", se = FALSE, color = "red") +  # 添加线性回归线
+geom_point() +  # Show individual observations.
+geom_smooth(method = "lm", se = FALSE, color = "red") +  # Omit the confidence band.
 labs(title = "Scatter Plot of PM2.5 vs Asthma Prevalence",
 x = "PM2.5 (μg/m³)",
 y = "Asthma Prevalence (%)") +
 theme_minimal()
 library(ggplot2)
-# 假设你的数据已经加载到变量 data 中
+# Use the merged county records.
 data <- merged_data
-# 检查 population.y 的数据类型
+# Check the storage type of population.y.
 class(data$population.y)
-# 移除逗号并转换为数值类型
+# Strip commas before converting population to numbers.
 data$population.y <- as.numeric(gsub(",", "", data$population.y))
-# 引入交互项的模型
+# Allow the GDP slope to vary with population.
 model_interaction <- lm(asthma_prevalence ~ PM2.5 + GDP * population.y, data = data)
-# 查看模型摘要
+# Inspect the model summary.
 summary(model_interaction)
-# 检查多重共线性
+# Check predictors for multicollinearity.
 install.packages("car")
 library(car)
 vif(model_interaction)
 View(gam_model)
 library(ggplot2)
-# 绘制散点图并添加直线
+# Plot county observations and the unadjusted linear fit.
 ggplot(merged_data, aes(x = PM2.5, y = asthma_prevalence)) +
-geom_point() +  # 添加散点
-geom_smooth(method = "lm", se = FALSE, color = "red") +  # 添加线性回归线
+geom_point() +  # Show individual observations.
+geom_smooth(method = "lm", se = FALSE, color = "red") +  # Omit the confidence band.
 labs(title = "Scatter Plot of PM2.5 vs Asthma Prevalence",
 x = "PM2.5 (μg/m³)",
 y = "Asthma Prevalence (%)") +
